@@ -1,12 +1,14 @@
 # MACHINA CORDIS
 
-A fictional mechanical heart built in Blender. Watch the front flywheel turn once per beat as four pistons move, the titanium ventricles expand, and the iris valves snap open.
+An animated mechanical heart reactor built entirely in Blender.
 
-[Watch the 11.2-second edit with sound](output/machina-cordis-final.mp4) · [View the still render](output/machina-cordis-preview.png) · [Download the Blender scene](MACHINA-CORDIS.blend)
+![MACHINA CORDIS mechanical heart reactor](output/machina-cordis-final.gif)
 
-![Animated mechanical heart reactor with exposed flywheel and illuminated glass arteries](output/machina-cordis-final.gif)
+MACHINA CORDIS is a fictional surgical machine constructed from brushed titanium pressure chambers, synchronized linear actuators, mechanical iris valves, glass vascular conduits, and two exposed timing systems. Its front crank train converts a rotating 16-tooth flywheel into articulated reciprocating motion while hydraulic manifolds, damped gauges, manual trim valves, pressure accumulators, and a ceramic-isolated power bus explain how the larger machine operates. A rotating telemetry crown, avionics-style controller bays, optical encoder, fiber data channels, and a live hemodynamics console extend the design into believable advanced instrumentation. Procedural oxidation, anisotropic brushing, restrained fluid emission, smooth blended glass, layered armor, exposed fasteners, and practical laboratory lighting give the device a grounded industrial finish. The complete scene is editable and does not rely on external textures or simulations.
 
-The film cuts from the Blender viewport to a moving close-up, timed to a custom heartbeat rhythm. The editable scene loops **four beats in six seconds**. All motion is keyframed, so you can scrub through a beat without baking a simulation or downloading external textures.
+## Final build-to-output video
+
+The 11.2-second edit moves quickly from the live Blender viewport to the fully rendered close-up. It includes a short output reveal, tracked camera movement, the real mechanical animation, and a synchronized custom heartbeat rhythm.
 
 ## Open and play
 
@@ -15,23 +17,9 @@ The film cuts from the Blender viewport to a moving close-up, timed to a custom 
 3. Press <kbd>Space</kbd> to play the heart and piston animation.
 4. Switch to Material Preview or Rendered mode to see the finished materials and illuminated fluid lines.
 
-### Inspect the first beat
-
-In the Outliner, expand **02 — Heart core** and **04 — Pulse mechanisms**. Step through these frames to see how the parts move together:
-
-| Frame | What to look for |
-| --- | --- |
-| 1 | The chambers and pistons are at rest. |
-| 9 | The left ventricle expands more than the right. The pistons move inward and the iris vanes open 13°. |
-| 15 | Both chambers contract slightly past their resting size as the pistons reverse. |
-| 25 | The chambers, pistons and vanes return to their starting positions while the flywheel keeps turning. |
+The animation loops four mechanical heartbeats at 24 fps.
 
 ## Scene contents
-
-The scene has 557 objects across seven collections, with 102 objects animated independently. The Eevee materials use procedural oxidation and anisotropic brushing to catch the light along worn metal edges.
-
-<details>
-<summary>Explore the mechanisms, instrumentation and materials</summary>
 
 - Two independently animated titanium ventricles
 - Four synchronized linear pulse actuators
@@ -50,38 +38,12 @@ The scene has 557 objects across seven collections, with 102 objects animated in
 - Instrument gauge, status lamp, warning markings, and serial plate
 - Physically restrained titanium, oxidized bronze, gunmetal, rubber, glass, and fluid palette
 - Procedural metal wear, Eevee lighting, practical luminaires, and a detailed laboratory backdrop
+- 557 scene objects and 102 independently animated objects
+- Seven clearly named collections for easy editing
 
-</details>
+## Rebuild the project
 
-## Render a close-up
-
-Run these commands from the repository root with Blender 5.2 LTS or newer. The examples use the default macOS executable path. If Blender is on your `PATH`, substitute `blender` for that path.
-
-Try a single still first. This renders frame 48 with the [close-up camera](scripts/render_closeup_animation.py):
-
-```bash
-/Applications/Blender.app/Contents/MacOS/Blender \
-  --background MACHINA-CORDIS.blend \
-  --python scripts/render_closeup_animation.py -- \
-  --preview output/closeup-frame-48.png
-```
-
-For video, install FFmpeg with `libx264` support and make sure `ffmpeg` is on your `PATH`:
-
-```bash
-/Applications/Blender.app/Contents/MacOS/Blender \
-  --background MACHINA-CORDIS.blend \
-  --python scripts/render_closeup_animation.py
-```
-
-This writes a silent **4.5-second** camera move to `output/machina-cordis-closeup.mp4` (frames 1–108 at 24 fps, 720 × 720, 32 samples). The script encodes temporary PNG frames as H.264 and removes them automatically. The viewport footage and heartbeat audio are part of the separate [final edit](output/machina-cordis-final.mp4).
-
-## Rebuild the scene from Python
-
-The [scene generator](scripts/build_machina_cordis.py) creates the geometry, materials, lighting and animation from scratch. Skip this step if you only want to play or render the included scene.
-
-> [!WARNING]
-> Rebuilding overwrites `MACHINA-CORDIS.blend` and `output/machina-cordis-preview.png`. Save any hand edits under a different name first.
+The full scene is generated by [`scripts/build_machina_cordis.py`](scripts/build_machina_cordis.py):
 
 ```bash
 /Applications/Blender.app/Contents/MacOS/Blender \
@@ -89,3 +51,15 @@ The [scene generator](scripts/build_machina_cordis.py) creates the geometry, mat
   --factory-startup \
   --python scripts/build_machina_cordis.py
 ```
+
+This regenerates the Blender file and the preview image. The build uses moderate geometry, Eevee, no physics simulation, and no external assets to keep it safe on everyday hardware.
+
+To reproduce the cinematic close-up:
+
+```bash
+/Applications/Blender.app/Contents/MacOS/Blender \
+  --background MACHINA-CORDIS.blend \
+  --python scripts/render_closeup_animation.py
+```
+
+The render script uses a temporary PNG sequence for recoverability, encodes the final H.264 MP4 with FFmpeg, and removes the temporary frames automatically.
